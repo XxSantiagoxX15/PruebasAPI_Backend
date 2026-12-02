@@ -1,48 +1,55 @@
+
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
     name: nomina-api
+
   datasource:
-    url: jdbc:mysql://localhost:3306/nomina_db?useSSL=false&serverTimezone=America/Bogota&allowPublicKeyRetrieval=true
-    username: root
-    password: admin123
+    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:nomina_db}?sslMode=${DB_SSL_MODE:DISABLED}&serverTimezone=America/Bogota"
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:admin123}
     driver-class-name: com.mysql.cj.jdbc.Driver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      max-lifetime: 300000
+
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: ${DDL_AUTO:update}
     show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
 
-  # Mail Configuration (OTP por email - simulado con log en dev)
   mail:
-    host: localhost
-    port: 1025
-    username: ""
-    password: ""
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     properties:
       mail:
         smtp:
-          auth: false
+          auth: ${MAIL_SMTP_AUTH:false}
           starttls:
-            enable: false
+            enable: ${MAIL_SMTP_STARTTLS:false}
 
-# JWT Configuration
 app:
   jwt:
-    secret: cGF5cm9sbC1hcGktc2VjcmV0LWtleS0yMDI0LXN1cGVyLXNlY3VyZS1rZXktZm9yLWhtYWMtc2hhLTI1Ng==
-    expiration-ms: 86400000       # 24 horas
-    refresh-expiration-ms: 604800000  # 7 días
+    secret: ${JWT_SECRET:cGF5cm9sbC1hcGktc2VjcmV0LWtleS0yMDI0LXN1cGVyLXNlY3VyZS1rZXktZm9yLWhtYWMtc2hhLTI1Ng==}
+    expiration-ms: 86400000
+    refresh-expiration-ms: 604800000
+
   otp:
     expiration-minutes: 5
     max-attempts: 3
     code-length: 6
 
-# Swagger
 springdoc:
   swagger-ui:
     operations-sorter: method
@@ -52,8 +59,8 @@ springdoc:
     try-it-out-enabled: true
     persist-authorization: true
 
-# Logging
 logging:
   level:
-    com.nomina.api: DEBUG
+    com.nomina.api: ${APP_LOG_LEVEL:INFO}
     org.springframework.security: INFO
+    org.hibernate.SQL: INFO
