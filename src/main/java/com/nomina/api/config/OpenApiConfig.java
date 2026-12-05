@@ -74,7 +74,7 @@ public class OpenApiConfig {
                         .contact(new Contact().name("Nómina API").email("api@nomina.com"))
                         .license(new License().name("MIT")))
                 .servers(List.of(
-                        new Server().url("http://localhost:8080").description("Servidor local")
+                        new Server().url("https://pruebasapi-backend.onrender.com").description("Servidor local")
                 ));
     }
 }

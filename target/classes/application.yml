@@ -7,9 +7,9 @@ spring:
     name: nomina-api
 
   datasource:
-    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:nomina_db}?sslMode=${DB_SSL_MODE:DISABLED}&serverTimezone=America/Bogota"
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD:admin123}
+    url: "jdbc:mysql://${DB_HOST}:${DB_PORT:4000}/${DB_NAME}?sslMode=${DB_SSL_MODE:VERIFY_IDENTITY}&serverTimezone=America/Bogota"
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
     hikari:
@@ -17,6 +17,7 @@ spring:
       minimum-idle: 1
       connection-timeout: 30000
       max-lifetime: 300000
+      pool-name: NominaHikariPool
 
   jpa:
     hibernate:
@@ -38,10 +39,13 @@ spring:
           auth: ${MAIL_SMTP_AUTH:false}
           starttls:
             enable: ${MAIL_SMTP_STARTTLS:false}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
 
 app:
   jwt:
-    secret: ${JWT_SECRET:cGF5cm9sbC1hcGktc2VjcmV0LWtleS0yMDI0LXN1cGVyLXNlY3VyZS1rZXktZm9yLWhtYWMtc2hhLTI1Ng==}
+    secret: ${JWT_SECRET}
     expiration-ms: 86400000
     refresh-expiration-ms: 604800000
 
